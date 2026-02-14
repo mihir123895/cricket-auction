@@ -1,0 +1,557 @@
+/* =====================================================
+   OBS STUDIO CUSTOM CSS FOR AUCTION STRIP
+   ===================================================== 
+   
+   HOW TO USE IN OBS:
+   1. Add Browser Source (1280x180 recommended)
+   2. Click "Custom CSS (checked)" checkbox
+   3. Copy-paste entire content below into the box
+   4. Adjust width/height in OBS properties to match
+   
+   RECOMMENDED OBS BROWSER SOURCE SETTINGS:
+   - Width: 1280px
+   - Height: 200px (allows 30px padding for animations)
+   - CSS enabled: YES
+   
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: visible !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+}
+
+/* Container allows animations to overflow without clipping */
+.auction-strip-container {
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  padding: 10px 0;
+}
+
+/* Main strip layout */
+.auction-strip-layout {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #0a1d4d, #0d5ea6, #3b1c78);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+/* ===== SOLD GIF ANIMATIONS - LEFT & RIGHT ===== */
+.sold-gif-left {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+.sold-gif-left img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8));
+  animation: soldGifBounce 800ms ease-out;
+}
+
+.sold-gif-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+.sold-gif-right img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8));
+  animation: soldGifBounce 800ms ease-out;
+  transform: scaleX(-1);
+}
+
+@keyframes soldGifBounce {
+  0% {
+    transform: translateY(-50%) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== UNSOLD GIF ANIMATIONS - LEFT & RIGHT ===== */
+.unsold-gif-left {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+.unsold-gif-left img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.8));
+  animation: unsoldGifBounce 800ms ease-out;
+}
+
+.unsold-gif-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+.unsold-gif-right img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.8));
+  animation: unsoldGifBounce 800ms ease-out;
+  transform: scaleX(-1);
+}
+
+@keyframes unsoldGifBounce {
+  0% {
+    transform: translateY(-50%) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Auction strip sold animation */
+.auction-strip-layout.anim-player-sold {
+  animation: auctionStripSold 800ms ease-out;
+}
+
+@keyframes auctionStripSold {
+  0% {
+    background: linear-gradient(90deg, #0a1d4d, #0d5ea6, #3b1c78);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 30px 15px rgba(34, 197, 94, 0.4);
+  }
+  100% {
+    background: linear-gradient(90deg, #0a4d1d, #0da62d, #3b781c);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Auction strip unsold animation */
+.auction-strip-layout.anim-player-unsold {
+  animation: auctionStripUnsold 800ms ease-out;
+}
+
+@keyframes auctionStripUnsold {
+  0% {
+    background: linear-gradient(90deg, #0a1d4d, #0d5ea6, #3b1c78);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 30px 15px rgba(239, 68, 68, 0.4);
+  }
+  100% {
+    background: linear-gradient(90deg, #4d0a0a, #a60d0d, #783b1c);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* ===== CIRCLE SECTIONS ===== */
+.circle-section {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255, 215, 0, 0.8);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.circle-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Circle 1: Player Photo - LEFT EDGE */
+.player-photo-circle {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+/* Circle 2: Tournament Logo - CENTER */
+.tournament-logo-circle {
+  border-color: #ffcc00;
+  background: rgba(255, 204, 0, 0.2);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+  flex-shrink: 0;
+  order: 0;
+}
+
+/* Circle 3: Team Logo - RIGHT EDGE */
+.team-logo-circle {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.15);
+  flex-shrink: 0;
+}
+
+/* ===== RECTANGLE SECTIONS ===== */
+.rect-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 22px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+  min-height: 130px;
+  flex: 1;
+  max-width: 300px;
+}
+
+/* Rectangle 1: Player Details (LEFT SIDE) */
+.player-details-rect {
+  border-color: rgba(147, 197, 253, 0.8);
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 2px solid rgba(147, 197, 253, 0.8);
+}
+
+.player-name {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.player-meta {
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 0;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.separator {
+  opacity: 0.7;
+}
+
+.player-category {
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+.base-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(147, 197, 253, 0.4);
+}
+
+.base-price .label {
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.base-price .value {
+  color: #ffd700;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* Rectangle 2: Bid Info (RIGHT SIDE) */
+.bid-info-rect {
+  border-color: rgba(34, 197, 94, 0.8);
+  background: linear-gradient(135deg, rgba(5, 70, 25, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 2px solid rgba(34, 197, 94, 0.8);
+}
+
+.bid-label {
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.bid-amount {
+  color: #10b981;
+  font-size: 28px;
+  font-weight: 900;
+  font-family: 'Monaco', 'Courier New', monospace;
+  margin: 4px 0;
+  line-height: 1;
+}
+
+.bidding-team-name {
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ===== RESPONSIVE OBS SIZES ===== */
+@media (max-width: 1024px) {
+  .circle-section {
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(255, 215, 0, 0.8);
+  }
+  
+  .sold-gif-left img,
+  .sold-gif-right img,
+  .unsold-gif-left img,
+  .unsold-gif-right img {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .auction-strip-layout {
+    height: 120px;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  
+  .rect-section {
+    padding: 12px 16px;
+    min-height: 100px;
+    max-width: 220px;
+  }
+  
+  .player-name {
+    font-size: 16px;
+  }
+  
+  .bid-amount {
+    font-size: 24px;
+  }
+}
+
+/* Framer Motion compatibility */
+[data-framer-component-type] {
+  display: inherit;
+}
+
+/* ===== AUCTION STATE STRIP FOR OBS ===== */
+.auction-state-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(90deg, rgba(10, 29, 77, 0.95) 0%, rgba(13, 94, 166, 0.95) 50%, rgba(59, 28, 120, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.state-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.state-left {
+  justify-content: flex-start;
+}
+
+.state-center {
+  justify-content: center;
+  gap: 16px;
+}
+
+.state-right {
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.state-label {
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.state-value {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.state-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.state-progress {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.progress-number {
+  color: #10b981;
+  font-size: 18px;
+  font-weight: 900;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.progress-separator {
+  color: #93c5fd;
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.progress-total {
+  color: #93c5fd;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.progress-label {
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 4px;
+  opacity: 0.8;
+}
+
+.state-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-label {
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.stat-value {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 900;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.state-divider {
+  color: #93c5fd;
+  opacity: 0.3;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .auction-state-strip {
+    padding: 10px 16px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  
+  .state-value {
+    font-size: 14px;
+  }
+  
+  .progress-number {
+    font-size: 16px;
+  }
+  
+  .stat-value {
+    font-size: 14px;
+  }
+}

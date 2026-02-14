@@ -1,0 +1,82 @@
+(node:22364) [MONGOOSE] Warning: Duplicate schema index on {"tournament":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Connected to MongoDB
+Cleared existing data...
+
+Creating users...
+  ✓ admin@example.com (admin)
+  ✓ auctioneer@example.com (auctioneer)
+  ✓ scorer@example.com (scorer)
+  ✓ teamowner@example.com (team_owner)
+  ✓ viewer@example.com (viewer)
+
+Creating tournament...
+  ✓ Tournament: IPL 2024
+
+Creating teams...
+  ✓ Mumbai Indians (MI)
+  ✓ Chennai Super Kings (CSK)
+  ✓ Delhi Capitals (DC)
+  ✓ Kolkata Knight Riders (KKR)
+  ✓ Rajasthan Royals (RR)
+
+Creating players...
+  ✓ Virat Kohli - MI
+  ✓ Rohit Sharma - MI
+  ✓ MS Dhoni - MI
+  ✓ Jasprit Bumrah - MI
+  ✓ Yuzvendra Chahal - CSK
+  ✓ Hardik Pandya - CSK
+  ✓ Ravindra Jadeja - CSK
+  ✓ KL Rahul - CSK
+  ✓ Shreyas Iyer - DC
+  ✓ Rishabh Pant - DC
+  ✓ Suryakumar Yadav - DC
+  ✓ Akshar Patel - DC
+  ✓ Mohammed Shami - KKR
+  ✓ Kuldeep Yadav - KKR
+  ✓ Bhuvneshwar Kumar - KKR
+  ✓ Deepak Hooda - KKR
+  ✓ Ishan Kishan - RR
+  ✓ Sanju Samson - RR
+  ✓ Shikhar Dhawan - RR
+  ✓ Mayank Agarwal - RR
+
+Updating teams with squads...
+  ✓ Updated MI squad
+  ✓ Updated CSK squad
+  ✓ Updated DC squad
+  ✓ Updated KKR squad
+  ✓ Updated RR squad
+
+Creating auction...
+  ✓ Auction created - Status: not_started
+
+Creating matches...
+  ✓ Match 1: CSK vs DC (live)
+  ✓ Match 2: KKR vs DC (completed)
+  ✓ Match 3: DC vs RR (scheduled)
+  ✓ Match 4: CSK vs KKR (scheduled)
+  ✓ Match 5: RR vs KKR (scheduled)
+
+==================================================
+SEED DATA CREATED SUCCESSFULLY!
+==================================================
+
+Test Credentials:
+─────────────────────────────────────────
+  admin@example.com / password123 (admin)
+  auctioneer@example.com / password123 (auctioneer)
+  scorer@example.com / password123 (scorer)
+  teamowner@example.com / password123 (team_owner)
+  viewer@example.com / password123 (viewer)
+
+Data Summary:
+─────────────────────────────────────────
+  • Tournament: IPL 2024
+  • Teams: 5
+  • Players: 20
+  • Matches: 5
+  • Auction Status: not_started
+─────────────────────────────────────────
+
